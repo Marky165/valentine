@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Loading...</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI',sans-serif;
+    background:#111;
+    color:white;
+    overflow:hidden;
+}
+
+/* LOADING SCREEN */
+#loading{
+    text-align:center;
+}
+
+.loader{
+    width:300px;
+    height:10px;
+    background:#333;
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:15px;
+}
+
+.bar{
+    width:0%;
+    height:100%;
+    background:#ff4d6d;
+    animation: load 4s forwards;
+}
+
+@keyframes load{
+    to{ width:100%; }
+}
+
+/* SURPRISE CARD */
+#card{
+    display:none;
+    background:white;
+    color:#333;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    max-width:420px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    animation: pop 1s ease;
+}
+
+h1{
+    color:#ff4d6d;
+}
+
+button{
+    margin:10px;
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    background:#ff4d6d;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e63950;
+}
+
+/* HEARTS */
+.heart{
+    position:absolute;
+    color:#ff4d6d;
+    font-size:20px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float{
+    0%{ transform:translateY(100vh); opacity:1; }
+    100%{ transform:translateY(-10vh); opacity:0; }
+}
+
+@keyframes pop{
+    0%{ transform:scale(0); }
+    100%{ transform:scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div id="loading">
+    <h2>Loading file...</h2>
+    <div class="loader">
+        <div class="bar"></div>
+    </div>
+    <p>Please wait</p>
+</div>
+
+<!-- SURPRISE -->
+<div id="card">
+    <h1>Happy Valentine’s Day 💕</h1>
+    <p>
+        To my love, <strong>Princess</strong> 👑<br><br>
+        You are my favorite notification,  
+        my safest place,  
+        and my forever Valentine 💖
+        <br><br>
+        <strong>Pwede ka bang maka-date sa Valentine, my loveee? 🥰</strong>
+    </p>
+
+    <button onclick="yes()">YES 💖</button>
+    <button onclick="yes()">OF COURSE 😍</button>
+</div>
+
+<script>
+setTimeout(()=>{
+    document.getElementById("loading").style.display="none";
+    document.getElementById("card").style.display="block";
+    document.title="Happy Valentine 💖";
+},4000);
+
+function yes(){
+    alert("Date confirmed 💕 I love you so much, Princess 🌹");
+    for(let i=0;i<30;i++) createHeart();
+}
+
+function createHeart(){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+}
+</script>
+
+</body>
+</html>
